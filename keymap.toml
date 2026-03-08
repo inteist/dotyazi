@@ -5,4 +5,8 @@ prepend_keymap = [
   { on = "e", run = "open", desc = "Edit or open selected files" },
   { on = "o", run = "open", desc = "Edit or open selected files" },
   { on = "<Enter>", run = "enter", desc = "Enter the child directory" },
+  { on = "<F>", run = "plugin yafg", desc = "Find in files and open editor" },
+  { on = "z", run = "plugin zoxide", desc = "Jump to directory via zoxide" },
+  { on = "Z", run = "plugin fzf --type directory --max-depth 1", desc = "Jump to file/directory via fzf" },
+  { on = "/", run = '''shell 'target=$(fd -H -d 1 | fzf); [ -n "$target" ] && if [ -d "$target" ]; then ya emit cd "$target"; else ya emit reveal "$target"; fi' --block --confirm''', desc = "Fuzzy find (cd dir or reveal file)" },
 ]
