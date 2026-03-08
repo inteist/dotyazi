@@ -3,5 +3,10 @@ use = "yazi-rs/plugins:piper"
 rev = "1962818"
 hash = "384464b6df8cb807425c521f8cd790f3"
 
+[[plugin.deps]]
+use = "XYenon/yafg"
+rev = "dd03b13"
+hash = "59a4d7d65f49d4b064d60e65fb1242c6"
+
 [flavor]
 deps = []
