@@ -1,16 +1,16 @@
 [mgr]
-ratio          = [ 2, 4, 6]
-sort_by        = "alphabetical"
+ratio = [3, 4, 6]
+sort_by = "alphabetical"
 sort_sensitive = false
-sort_reverse 	 = false
+sort_reverse = false
 sort_dir_first = true
-sort_translit  = false
-linemode       = "none"
-show_hidden    = true
-show_symlink   = true
-scrolloff      = 5
-mouse_events   = [ "click", "scroll" ]
-title_format   = "Yazi: {cwd}"
+sort_translit = false
+linemode = "none"
+show_hidden = true
+show_symlink = true
+scrolloff = 5
+mouse_events = ["click", "scroll"]
+title_format = "Yazi: {cwd}"
 
 [preview]
 max_width = 2000
@@ -18,5 +18,18 @@ max_height = 2400
 
 [opener]
 edit = [
-  { run = "${EDITOR:-vim} %s", desc = "edit", for = "unix", block = true },
+  { run = "${EDITOR:-nvim} %s", desc = "edit", for = "unix", block = true },
 ]
+
+
+# –– Previewers via piper plugin
+# NOTE: previewers are tried in order, the first one with a matching url is used
+
+[[plugin.prepend_previewers]]
+url = "*.md"
+run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'
+
+
+[[plugin.prepend_previewers]]
+url = "*/"
+run = 'piper -- eza -TL=3 --icons --color=always "$1"'
