@@ -27,6 +27,14 @@ edit = [
 
 # Markdown
 [[plugin.prepend_previewers]]
+mime = "image/png"
+run = "image"
+
+[[plugin.prepend_previewers]]
+mime = "image/jpeg"
+run = "image"
+
+[[plugin.prepend_previewers]]
 url = "*.md"
 run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'
 
@@ -35,18 +43,18 @@ run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'
 url = "*.json"
 run = 'piper -- jq . "$1" | bat --language json --color=always'
 
-# Images
-[[plugin.prepend_previewers]]
-url = "*.png"
-run = 'piper -- chafa --size=${w}x${h} "$1"'
+# # Images
+# [[plugin.prepend_previewers]]
+# url = "*.png"
+# run = 'piper -- chafa --size=${w}x${h} "$1"'
 
-[[plugin.prepend_previewers]]
-url = "*.jpg"
-run = 'piper -- chafa --size=${w}x${h} "$1"'
+# [[plugin.prepend_previewers]]
+# url = "*.jpg"
+# run = 'piper -- chafa --size=${w}x${h} "$1"'
 
-[[plugin.prepend_previewers]]
-url = "*.jpeg"
-run = 'piper -- chafa --size=${w}x${h} "$1"'
+# [[plugin.prepend_previewers]]
+# url = "*.jpeg"
+# run = 'piper -- chafa --size=${w}x${h} "$1"'
 
 [[plugin.prepend_previewers]]
 url = "*.webp"

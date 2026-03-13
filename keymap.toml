@@ -10,3 +10,36 @@ prepend_keymap = [
   { on = "Z", run = "plugin fzf --type directory --max-depth 1", desc = "Jump to file/directory via fzf" },
   { on = "/", run = '''shell 'target=$(fd -H -d 1 | fzf); [ -n "$target" ] && if [ -d "$target" ]; then ya emit cd "$target"; else ya emit reveal "$target"; fi' --block --confirm''', desc = "Fuzzy find (cd dir or reveal file)" },
 ]
+
+[input]
+prepend_keymap = [
+  { on = "<A-Left>", run = "backward", desc = "Move back one word" },
+  { on = "<A-Right>", run = "forward --end-of-word", desc = "Move forward one word" },
+  { on = "<D-Left>", run = "move bol", desc = "Move to the beginning of the line" },
+  { on = "<D-Right>", run = "move eol", desc = "Move to the end of the line" },
+
+  { on = "<S-Left>", run = [
+    "visual",
+    "move -1",
+  ], desc = "Select one character to the left" },
+  { on = "<S-Right>", run = [
+    "visual",
+    "move 1",
+  ], desc = "Select one character to the right" },
+  { on = "<A-S-Left>", run = [
+    "visual",
+    "backward",
+  ], desc = "Select to the previous word boundary" },
+  { on = "<A-S-Right>", run = [
+    "visual",
+    "forward --end-of-word",
+  ], desc = "Select to the next word boundary" },
+  { on = "<D-S-Left>", run = [
+    "visual",
+    "move bol",
+  ], desc = "Select to the beginning of the line" },
+  { on = "<D-S-Right>", run = [
+    "visual",
+    "move eol",
+  ], desc = "Select to the end of the line" },
+]
